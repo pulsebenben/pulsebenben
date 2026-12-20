@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Админ-панель · PULSEBENBEN</title>
+<style>
+:root{--bg:#f7f5fb;--s:#fff;--l:#e6e1f0;--t:#16161a;--m:#625f70;--grad:linear-gradient(135deg,#ff7a45,#7a3cff)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0c14;--s:#16151f;--l:#2a2838;--t:#f4f2fa;--m:#a8a5b8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 "Segoe UI",Inter,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 80px}h1{font-size:26px;margin:6px 0 4px}h2{font-size:18px;margin:0 0 8px}.m{color:var(--m);font-size:14px}
+.c{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}input[type=text],input[type=password],textarea{width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--l);background:var(--bg);color:var(--t);font:inherit}textarea{min-height:70px}
+.b{padding:11px 18px;border-radius:10px;border:1.5px solid var(--l);background:var(--s);color:var(--t);font:inherit;font-weight:650;cursor:pointer;margin:6px 8px 0 0}.p{background:var(--grad);border-color:transparent;color:#fff}.x{color:#e5484d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#st{margin-top:10px;font-size:14px;min-height:20px}.ok{color:#2ecc71}.er{color:#e5484d}code{word-break:break-all;font-size:13px}
+</style></head><body><main>
+<h1>Админ-панель</h1><div class="m">Добавляйте программы, ставьте цену и публикуйте. Изменения сохраняются в репозиторий GitHub.</div>
+<div class="c"><h2>Подключение</h2>
+<label for="repo">Репозиторий (владелец/название)</label><input type="text" id="repo">
+<label for="tok">GitHub-токен (доступ Contents: Read and write только к этому репозиторию)</label><input type="password" id="tok" autocomplete="off">
+<label><input type="checkbox" id="rem"> запомнить на этом устройстве</label>
+<button class="b p" id="load">Загрузить программы</button><div id="st"></div></div>
+<div id="app" style="display:none"><div id="list"></div>
+<button class="b" id="add">+ Добавить программу</button><button class="b p" id="pub">Опубликовать на сайте</button></div>
+</main><script>
+var $=function(i){return document.getElementById(i)},S={items:[],sha:null},LS=localStorage;
+$("repo").value=LS.getItem("pbb_repo")||"pulsebenben/pulsebenben";$("tok").value=LS.getItem("pbb_tok")||"";$("rem").checked=!!LS.getItem("pbb_tok");
+function say(t,bad){$("st").textContent=t;$("st").className=bad?"er":"ok"}
+function api(o){o=o||{};o.cache="no-store";o.headers={"Authorization":"Bearer "+$("tok").value.trim(),"Accept":"application/vnd.github+json"};
+return fetch("https://api.github.com/repos/"+$("repo").value.trim()+"/contents/products.json",o)}
+function code(){var a=new Uint8Array(6);crypto.getRandomValues(a);return Array.from(a,function(x){return x.toString(36).padStart(2,"0")}).join("")}
+function base(){return location.origin+location.pathname.replace(/admin\.html$/,"")}
+function draw(){var box=$("list");box.textContent="";
+S.items.forEach(function(p,i){var c=document.createElement("div");c.className="c";
+[["name","Название"],["price","Цена (например, 1500 ₽)"],["desc","Описание","t"],["trial","Ссылка на пробный файл"],["pay","Ссылка на оплату этой программы"]].forEach(function(f){
+var l=document.createElement("label");l.textContent=f[1];var e=document.createElement(f[2]?"textarea":"input");if(!f[2])e.type="text";e.value=p[f[0]]||"";
+e.oninput=function(){p[f[0]]=e.value};c.appendChild(l);c.appendChild(e)});
+var l=document.createElement("label");l.textContent="Только для клиента с кодом (пусто = видно всем)";c.appendChild(l);
+var ce=document.createElement("input");ce.type="text";ce.value=p.client||"";c.appendChild(ce);
+var lk=document.createElement("div");lk.className="m";lk.style.margin="6px 0";
+function upd(){lk.textContent="";if(p.client){lk.appendChild(document.createTextNode("Ссылка для клиента: "));var cd=document.createElement("code");cd.textContent=base()+"?c="+p.client;lk.appendChild(cd)}}
+ce.oninput=function(){p.client=ce.value.trim();upd()};upd();c.appendChild(lk);
+var r=document.createElement("div");r.className="row";
+var pl=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.checked=p.published!==false;cb.onchange=function(){p.published=cb.checked};
+pl.appendChild(cb);pl.appendChild(document.createTextNode(" опубликовано"));r.appendChild(pl);
+function btn(t,fn,cl){var b=document.createElement("button");b.className="b "+(cl||"");b.textContent=t;b.onclick=fn;r.appendChild(b)}
+btn("Создать код клиента",function(){p.client=code();draw()});
+btn("Удалить",function(){if(confirm("Удалить «"+(p.name||"без названия")+"»?")){S.items.splice(i,1);draw()}},"x");
+c.appendChild(r);box.appendChild(c)})}
+$("load").onclick=async function(){
+if($("rem").checked){LS.setItem("pbb_repo",$("repo").value.trim());LS.setItem("pbb_tok",$("tok").value.trim())}else{LS.removeItem("pbb_tok")}
+say("Загрузка...");try{var r=await api();
+if(r.status==404){S.items=[];S.sha=null}
+else if(r.ok){var j=await r.json();S.sha=j.sha;S.items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
+else{say(r.status==401||r.status==403?"Токен не подошёл или нет доступа к репозиторию.":"Ошибка "+r.status,1);return}
+$("app").style.display="block";draw();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
+$("add").onclick=function(){S.items.push({name:"Новая программа",desc:"",price:"",trial:"",pay:"",client:"",published:true});draw()};
+$("pub").onclick=async function(){say("Публикация...");
+var b={message:"Обновление списка программ",content:btoa(unescape(encodeURIComponent(JSON.stringify(S.items,null,2))))};if(S.sha)b.sha=S.sha;
+try{var r=await api({method:"PUT",body:JSON.stringify(b)});var j=await r.json();
+if(r.ok){S.sha=j.content.sha;say("Опубликовано. Сайт обновится через 1-2 минуты.")}
+else say(r.status==409||r.status==422?"Файл изменился. Нажмите «Загрузить программы» и повторите.":"Ошибка "+r.status+(j.message?": "+j.message:""),1)}catch(e){say("Нет связи с GitHub.",1)}};
+</script></body></html>

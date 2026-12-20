@@ -29,7 +29,7 @@ footer{border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:13p
 @media(max-width:820px){nav{display:none}.g4{grid-template-columns:1fr 1fr}.g3,.two{grid-template-columns:1fr}}@media(max-width:520px){.g4{grid-template-columns:1fr}.dark{padding:22px}.lg{height:36px}}
 </style></head><body>
 <header><div class="w bar"><a href="#top" aria-label="PULSEBENBEN"><svg class="lg" viewBox="0 0 1040 240" role="img" aria-label="PULSEBENBEN — Digital Development &amp; Design"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><g transform="translate(20,20) scale(.39)"><rect width="512" height="512" rx="120" fill="url(#g)"/><path d="M70 280h96l44-120 68 200 48-104h116" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><text x="250" y="132" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="2" fill="currentColor">PULSEBENBEN</text><text x="254" y="180" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="28" letter-spacing="6" fill="#7a3cff" class="sb">DIGITAL DEVELOPMENT &amp; DESIGN</text></svg></a>
-<nav><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#buy">Как купить</a><a href="#app">Приложение</a><a href="#chat">Связь</a></nav><a class="btn d" href="#chat">Написать</a></div></header>
+<nav><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#products">Продукты</a><a href="#buy">Как купить</a><a href="#app">Приложение</a><a href="#chat">Связь</a></nav><a class="btn d" href="#chat">Написать</a></div></header>
 <main id="top" class="w">
 <div class="hero"><span class="tag"><i></i>Принимаю новые заказы</span><h1>Сайты и программы, которые <em>работают</em></h1>
 <p class="lead">Разрабатываю сайты и Python-программы, рисую интерфейсы и фирменный стиль. Сначала вы пробуете результат, платите, если он подошёл.</p>
@@ -43,10 +43,11 @@ footer{border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:13p
 <div class="c"><h3>Business Landing</h3><p>Посадочная страница для малого бизнеса. Концепт.</p></div>
 <div class="c"><h3>Desktop Utility</h3><p>Настольная программа с простым интерфейсом. Концепт.</p></div>
 <div class="c"><h3>Visual Identity</h3><p>Знак, цвета и элементы бренда. Концепт.</p></div></div></section>
+<section id="products"><span class="ey">Продукты</span><h2>Программы для покупки</h2><p style="color:var(--m)">Скачайте пробную версию, а если подойдёт, оплатите полную.</p><div class="g g3" id="pl"></div><p id="pn" style="font-size:13px;color:var(--m)"></p></section>
 <section id="buy"><div class="dark"><span class="ey">Как купить</span><h2>Попробуйте, потом платите</h2><p>Вы получаете пробный файл, оцениваете работу, и только после оплаты открывается полная версия.</p>
 <div class="g g4"><div class="c"><div class="n">1</div><h3>Пробный файл</h3><p>Присылаю ограниченную версию.</p></div><div class="c"><div class="n">2</div><h3>Оценка</h3><p>Вы тестируете, я вношу правки.</p></div>
-<div class="c"><div class="n">3</div><h3>Оплата</h3><p>Оплата по ссылке ниже.</p></div><div class="c"><div class="n">4</div><h3>Полный доступ</h3><p>Присылаю ключ или полную версию.</p></div></div>
-<div class="row"><a class="btn p" id="pay" href="#chat">Оплатить и получить доступ</a></div><p id="pn" style="font-size:13px"></p></div></section>
+<div class="c"><div class="n">3</div><h3>Оплата</h3><p>Платите по ссылке у нужной программы.</p></div><div class="c"><div class="n">4</div><h3>Полный доступ</h3><p>Присылаю ключ или полную версию.</p></div></div>
+<div class="row"><a class="btn p" href="#products">Выбрать программу</a></div></div></section>
 <section id="app"><span class="ey">Приложение</span><h2>Для Windows и Android</h2><div class="two"><div><p style="color:var(--m)">Клиентское приложение: статус лицензии, чат с исполнителем, оплата и ввод ключа активации.</p>
 <div class="row"><a class="btn p" href="app/index.html">Открыть приложение</a></div></div>
 <div class="c"><p><b>Windows:</b> откройте в Edge или Chrome и нажмите значок установки в адресной строке.</p><p style="margin-top:10px"><b>Android:</b> Chrome, меню, «Установить приложение».</p></div></div></section>
@@ -62,5 +63,19 @@ var $=function(i){return document.getElementById(i)};
 function up(){var m=encodeURIComponent("Тема: "+$("tp").value+($("nm").value?"\nИмя: "+$("nm").value:"")+"\n\n"+$("tx").value);
 $("tg").href="https://t.me/"+CFG.tg+"?text="+m;$("wa").href="https://wa.me/"+CFG.wa+"?text="+m;$("ml").href="mailto:"+CFG.mail+"?subject="+encodeURIComponent($("tp").value)+"&body="+m}
 ["nm","tp","tx"].forEach(function(i){$(i).oninput=up});up();
-if(CFG.pay.indexOf("example.com")<0){$("pay").href=CFG.pay;$("pay").target="_blank";$("pay").rel="noopener"}else $("pay").onclick=function(){$("pn").textContent="Ссылка на оплату ещё не подключена."};
+// Запасной список (если products.json недоступен). Основной список ведётся в admin.html. trial — ссылка на пробный файл, pay — ссылка на оплату этой программы
+var PRODUCTS=[
+{name:"Название программы",desc:"Краткое описание: что она делает и для кого.",price:"0 ₽",trial:"",pay:"https://example.com/pay-1"},
+{name:"Вторая программа",desc:"Краткое описание.",price:"0 ₽",trial:"",pay:"https://example.com/pay-2"}];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function draw(list){$("pl").textContent="";list.forEach(function(p){var c=el("div","c");c.appendChild(el("h3","",p.name));c.appendChild(el("p","",p.desc));
+var pr=el("p","",p.price);pr.style.cssText="font-size:22px;font-weight:800;margin:12px 0;color:var(--t)";c.appendChild(pr);
+var r=el("div","row");r.style.marginTop="8px";
+var t=el("a","btn",p.trial?"Пробная версия":"Запросить пробную");
+if(p.trial){t.href=p.trial;t.setAttribute("download","")}else{t.href="#chat"}
+var b=el("a","btn p","Купить полную версию");
+if(p.pay&&p.pay.indexOf("example.com")<0){b.href=p.pay;b.target="_blank";b.rel="noopener"}else{b.href="#products";b.onclick=function(e){e.preventDefault();$("pn").textContent="Ссылка на оплату для «"+p.name+"» ещё не подключена."}}
+r.appendChild(t);r.appendChild(b);c.appendChild(r);$("pl").appendChild(c)});if(!list.length){var e=el("p","","Скоро здесь появятся программы.");e.style.color="var(--m)";$("pl").appendChild(e)}}
+var CC=new URLSearchParams(location.search).get("c")||"";
+fetch("products.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){draw(d.filter(function(p){return p.published!==false&&(!p.client||p.client===CC)}))}).catch(function(){draw(PRODUCTS)});
 </script></body></html>
