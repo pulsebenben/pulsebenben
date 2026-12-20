@@ -29,7 +29,7 @@ footer{border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:13p
 @media(max-width:820px){nav{display:none}.g4{grid-template-columns:1fr 1fr}.g3,.two{grid-template-columns:1fr}}@media(max-width:520px){.g4{grid-template-columns:1fr}.dark{padding:22px}.lg{height:36px}}
 </style></head><body>
 <header><div class="w bar"><a href="#top" aria-label="PULSEBENBEN"><svg class="lg" viewBox="0 0 1040 240" role="img" aria-label="PULSEBENBEN — Digital Development &amp; Design"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><g transform="translate(20,20) scale(.39)"><rect width="512" height="512" rx="120" fill="url(#g)"/><path d="M70 280h96l44-120 68 200 48-104h116" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><text x="250" y="132" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="2" fill="currentColor">PULSEBENBEN</text><text x="254" y="180" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="28" letter-spacing="6" fill="#7a3cff" class="sb">DIGITAL DEVELOPMENT &amp; DESIGN</text></svg></a>
-<nav><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#products">Продукты</a><a href="#buy">Как купить</a><a href="#chat">Связь</a></nav><a class="btn d" href="https://t.me/pulsebenben_bot" target="_blank" rel="noopener">Telegram-бот</a></div></header>
+<nav><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#products">Продукты</a><a href="#buy">Как купить</a><a href="#reviews">Отзывы</a><a href="#chat">Связь</a></nav><a class="btn d" href="https://t.me/pulsebenben_bot" target="_blank" rel="noopener">Telegram-бот</a></div></header>
 <main id="top" class="w">
 <div class="hero"><span class="tag"><i></i>Принимаю новые заказы</span><h1>Сайты и программы, которые <em>работают</em></h1>
 <p class="lead">Разрабатываю сайты и Python-программы, рисую интерфейсы и фирменный стиль. Сначала вы пробуете результат, платите, если он подошёл.</p>
@@ -49,6 +49,7 @@ footer{border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:13p
 <div class="c"><div class="n">3</div><h3>Оплата</h3><p>Платите по ссылке у нужной программы.</p></div><div class="c"><div class="n">4</div><h3>Полный доступ</h3><p>Присылаю ключ или полную версию.</p></div></div>
 <div class="row"><a class="btn p" href="#products">Выбрать программу</a></div></div></section>
 
+<section id="reviews"><span class="ey">Отзывы</span><h2>Что говорят клиенты</h2><div class="g g3" id="rv"></div></section>
 <section id="chat"><span class="ey">Связь</span><h2>Написать исполнителю</h2><p style="color:var(--m)">Напишите в Telegram-бот: задача, вопрос по пробной версии или оплата.</p><div class="row"><a class="btn p" href="https://t.me/pulsebenben_bot" target="_blank" rel="noopener">@pulsebenben_bot ↗</a></div></section>
 </main>
 <footer><div class="w f"><span><svg class="lg" viewBox="0 0 1040 240" role="img" aria-label="PULSEBENBEN — Digital Development &amp; Design"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><g transform="translate(20,20) scale(.39)"><rect width="512" height="512" rx="120" fill="url(#g2)"/><path d="M70 280h96l44-120 68 200 48-104h116" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><text x="250" y="132" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="2" fill="currentColor">PULSEBENBEN</text><text x="254" y="180" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="28" letter-spacing="6" fill="#7a3cff" class="sb">DIGITAL DEVELOPMENT &amp; DESIGN</text></svg></span><span>© 2026 PULSEBENBEN</span><span><a href="mailto:pulsebenben@gmail.com">pulsebenben@gmail.com</a> · <a href="admin.html">Админ</a></span></div></footer>
@@ -70,4 +71,11 @@ if(p.pay&&p.pay.indexOf("example.com")<0){b.href=p.pay;b.target="_blank";b.rel="
 r.appendChild(t);r.appendChild(b);c.appendChild(r);$("pl").appendChild(c)});if(!list.length){var e=el("p","","Скоро здесь появятся программы.");e.style.color="var(--m)";$("pl").appendChild(e)}}
 var CC=new URLSearchParams(location.search).get("c")||"";
 fetch("products.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){draw(d.filter(function(p){var v=p.visibility||(p.published===false?"hidden":(p.client?"link":"public"));return v==="public"||(v==="link"&&p.client&&p.client===CC)}))}).catch(function(){draw(PRODUCTS)});
+function drawR(list){var box=$("rv");box.textContent="";
+list.forEach(function(p){var n=Math.max(1,Math.min(5,+p.rating||5)),c=el("div","c");
+var st=el("div","","★".repeat(n)+"☆".repeat(5-n));st.style.cssText="color:#ff7a45;letter-spacing:2px;margin-bottom:8px";c.appendChild(st);
+var tx=el("p","",p.text||"");tx.style.cssText="color:var(--t);font-size:15px";c.appendChild(tx);
+var nm=el("p","","— "+(p.name||"Клиент")+(p.project?", "+p.project:""));nm.style.marginTop="12px";c.appendChild(nm);box.appendChild(c)});
+if(!list.length){var e=el("p","","Отзывы скоро появятся.");e.style.color="var(--m)";box.appendChild(e)}}
+fetch("reviews.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){drawR(d.filter(function(p){return p.published!==false}))}).catch(function(){drawR([])});
 </script></body></html>

@@ -19,6 +19,8 @@ label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}input[type=t
 <button class="b p" id="load">Загрузить программы</button><div id="st"></div></div>
 <div id="app" style="display:none"><div id="list"></div>
 <button class="b" id="add">+ Добавить программу</button><button class="b p" id="pub">Опубликовать на сайте</button></div>
+<div id="rapp" style="display:none"><h2 style="margin-top:28px">Отзывы</h2><div class="m">Добавляйте только настоящие отзывы клиентов.</div><div id="rlist"></div>
+<button class="b" id="radd">+ Добавить отзыв</button><button class="b p" id="rpub">Опубликовать отзывы</button></div>
 </main><script>
 var $=function(i){return document.getElementById(i)},S={items:[],sha:null},LS=localStorage;
 $("repo").value=LS.getItem("pbb_repo")||"pulsebenben/pulsebenben";$("tok").value=LS.getItem("pbb_tok")||"";$("rem").checked=!!LS.getItem("pbb_tok");
@@ -59,11 +61,31 @@ say("Загрузка...");try{var r=await api();
 if(r.status==404){S.items=[];S.sha=null}
 else if(r.ok){var j=await r.json();S.sha=j.sha;S.items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
 else{say(r.status==401||r.status==403?"Токен не подошёл или нет доступа к репозиторию.":"Ошибка "+r.status,1);return}
-S.items.forEach(norm);$("app").style.display="block";draw();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
+S.items.forEach(norm);$("app").style.display="block";draw();rload();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
 $("add").onclick=function(){S.items.push({name:"Новая программа",desc:"",price:"",trial:"",pay:"",client:"",visibility:"public"});draw()};
 $("pub").onclick=async function(){say("Публикация...");
 var b={message:"Обновление списка программ",content:btoa(unescape(encodeURIComponent(JSON.stringify(S.items.map(function(p){var q=Object.assign({},p);q.published=q.visibility!=="hidden";return q}),null,2))))};if(S.sha)b.sha=S.sha;
 try{var r=await api({method:"PUT",body:JSON.stringify(b)});var j=await r.json();
 if(r.ok){S.sha=j.content.sha;say("Опубликовано. Сайт обновится через 1-2 минуты.")}
+else say(r.status==409||r.status==422?"Файл изменился. Нажмите «Загрузить программы» и повторите.":"Ошибка "+r.status+(j.message?": "+j.message:""),1)}catch(e){say("Нет связи с GitHub.",1)}};
+var R={items:[],sha:null};
+async function rload(){try{var r=await api({},"reviews.json");
+if(r.status==404){R.items=[];R.sha=null}else if(r.ok){var j=await r.json();R.sha=j.sha;R.items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}else return;
+$("rapp").style.display="block";rdraw()}catch(e){}}
+function rdraw(){var box=$("rlist");box.textContent="";
+R.items.forEach(function(p,i){var c=document.createElement("div");c.className="c";
+[["name","Имя клиента"],["project","О чём отзыв (необязательно)"],["text","Текст отзыва","t"]].forEach(function(f){var l=document.createElement("label");l.textContent=f[1];var e=document.createElement(f[2]?"textarea":"input");if(!f[2])e.type="text";e.value=p[f[0]]||"";e.oninput=function(){p[f[0]]=e.value};c.appendChild(l);c.appendChild(e)});
+var l=document.createElement("label");l.textContent="Оценка";c.appendChild(l);
+var s=document.createElement("select");s.style.cssText="width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--l);background:var(--bg);color:var(--t);font:inherit";
+[5,4,3,2,1].forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent="★".repeat(n);s.appendChild(o)});s.value=p.rating||5;s.onchange=function(){p.rating=+s.value};c.appendChild(s);
+var r=document.createElement("div");r.className="row";var pl=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.checked=p.published!==false;cb.onchange=function(){p.published=cb.checked};
+pl.appendChild(cb);pl.appendChild(document.createTextNode(" показывать на сайте"));r.appendChild(pl);
+var d=document.createElement("button");d.className="b x";d.textContent="Удалить";d.onclick=function(){if(confirm("Удалить отзыв?")){R.items.splice(i,1);rdraw()}};r.appendChild(d);
+c.appendChild(r);box.appendChild(c)})}
+$("radd").onclick=function(){R.items.push({name:"",project:"",text:"",rating:5,published:true});rdraw()};
+$("rpub").onclick=async function(){say("Публикация отзывов...");
+var b={message:"Обновление отзывов",content:btoa(unescape(encodeURIComponent(JSON.stringify(R.items,null,2))))};if(R.sha)b.sha=R.sha;
+try{var r=await api({method:"PUT",body:JSON.stringify(b)},"reviews.json");var j=await r.json();
+if(r.ok){R.sha=j.content.sha;say("Отзывы опубликованы. Сайт обновится через 1-2 минуты.")}
 else say(r.status==409||r.status==422?"Файл изменился. Нажмите «Загрузить программы» и повторите.":"Ошибка "+r.status+(j.message?": "+j.message:""),1)}catch(e){say("Нет связи с GitHub.",1)}};
 </script></body></html>
