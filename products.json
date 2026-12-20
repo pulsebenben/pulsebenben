@@ -1,11 +1,11 @@
 [
   {
-    "name": "Пробная",
-    "desc": "тест",
-    "price": "1",
-    "trial": "files/2752755-middle.png",
-    "pay": "https://yoomoney.ru/prepaid",
-    "client": "4w4a5u0b256i",
+    "name": "Тест",
+    "desc": "",
+    "price": "2",
+    "trial": "files/i.jfif",
+    "pay": "https://yoomoney.ru/bill/pay/1M9R0F92INH.261220",
+    "client": "6h595i1t410t",
     "published": true
   }
 ]
