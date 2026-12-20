@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "name": "Пробная",
+    "desc": "тест",
+    "price": "1",
+    "trial": "files/2752755-middle.png",
+    "pay": "",
+    "client": "4w4a5u0b256i",
+    "published": true
+  }
+]
