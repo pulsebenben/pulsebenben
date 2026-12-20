@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16161a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>PULSEBENBEN</title>
+<style>
+:root{--bg:#0e0e11;--s:#17171c;--l:#2a2a33;--t:#f2f1ec;--m:#a09fa8;--a:#ff7a45}
+@media(prefers-color-scheme:light){:root{--bg:#f6f4ef;--s:#fff;--l:#e3dfd3;--t:#16161a;--m:#62625f;--a:#ff5a1f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:680px;margin:auto;padding:16px 16px 90px}h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:0 0 8px}
+.c{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:18px;margin:14px 0}.m{color:var(--m);font-size:14px}
+.b{display:inline-block;padding:12px 18px;border-radius:10px;border:1.5px solid var(--t);background:none;color:var(--t);font:inherit;font-weight:650;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+.p{background:var(--a);border-color:var(--a);color:#fff}
+input,textarea,select{width:100%;padding:12px;margin:5px 0 10px;border-radius:10px;border:1.5px solid var(--l);background:var(--bg);color:var(--t);font:inherit}textarea{min-height:100px}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}.tr{background:#ff7a4533;color:var(--a)}.ok{background:#2ecc7133;color:#2ecc71}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--s);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 4px;border:0;background:none;color:var(--m);font:inherit;font-size:14px;cursor:pointer}nav button.on{color:var(--a);font-weight:700}
+.v{display:none}.v.on{display:block}.lock{opacity:.45;pointer-events:none}#inst{display:none}
+</style></head><body><main>
+<h1>PULSEBENBEN</h1><div class="m">Пробуйте, оценивайте, платите, если подошло.</div>
+
+<section class="v on" id="home">
+<div class="c"><h2>Статус</h2><span id="st" class="badge tr">Пробная версия</span>
+<p class="m" id="stt">Доступны основные функции. Полная версия откроется после оплаты.</p>
+<button class="b p" id="inst">Установить приложение</button></div>
+<div class="c" id="full"><h2>Полная версия</h2><p class="m">Расширенные функции: подключите здесь свою программу или модули.</p><div class="lock" id="fl"><p>🔒 Модуль 1 · Модуль 2 · Экспорт · Без ограничений</p></div></div>
+<div class="c"><h2>Как это работает</h2><p class="m">1. Вы получаете пробную версию. 2. Тестируете и пишете мне. 3. Оплачиваете по ссылке. 4. Я присылаю ключ, вы вводите его на вкладке «Ключ».</p>
+<a class="b p" id="pay" target="_blank" rel="noopener">Оплатить</a></div></section>
+
+<section class="v" id="chat"><div class="c"><h2>Написать исполнителю</h2>
+<label class="m">Тема</label><select id="tp"><option>Вопрос по пробной версии</option><option>Хочу заказать проект</option><option>Готов оплатить</option><option>Нашёл ошибку</option></select>
+<label class="m">Имя</label><input id="nm"><label class="m">Сообщение</label><textarea id="tx"></textarea>
+<a class="b p" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="b" id="ml">Почта</a></div></section>
+
+<section class="v" id="key"><div class="c"><h2>Активация</h2><p class="m">Вставьте ключ, который прислал исполнитель после оплаты.</p>
+<textarea id="k" placeholder="Ключ"></textarea><button class="b p" id="go">Активировать</button><p id="r" class="m"></p>
+<button class="b" id="out" style="display:none">Сбросить лицензию</button></div></section>
+</main>
+<nav><button class="on" data-v="home">Главная</button><button data-v="chat">Чат</button><button data-v="key">Ключ</button></nav>
+<script>
+// НАСТРОЙКИ. pub — публичный ключ из keygen.py (команда init)
+var CFG={tg:"YOUR_TELEGRAM",wa:"79000000000",mail:"pulsebenben@gmail.com",pay:"https://example.com/pay",pub:null};
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".v,nav button").forEach(function(e){e.classList.remove("on")});$(b.dataset.v).classList.add("on");b.classList.add("on")}});
+function msg(){return "Тема: "+$("tp").value+($("nm").value?"\nИмя: "+$("nm").value:"")+"\n\n"+$("tx").value}
+function links(){var m=encodeURIComponent(msg());$("tg").href="https://t.me/"+CFG.tg+"?text="+m;$("wa").href="https://wa.me/"+CFG.wa+"?text="+m;$("ml").href="mailto:"+CFG.mail+"?subject="+encodeURIComponent($("tp").value)+"&body="+m;$("pay").href=CFG.pay}
+["tp","nm","tx"].forEach(function(i){$(i).oninput=links});links();
+function b64u(s){return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)})}
+async function verify(key){try{var a=key.trim().split("."),pub=await crypto.subtle.importKey("jwk",CFG.pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+var ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},pub,b64u(a[1]),b64u(a[0]));return ok?JSON.parse(new TextDecoder().decode(b64u(a[0]))):null}catch(e){return null}}
+function show(lic){var on=!!lic;$("st").textContent=on?"Полная версия":"Пробная версия";$("st").className="badge "+(on?"ok":"tr");
+$("stt").textContent=on?"Лицензия активна"+(lic.name?": "+lic.name:"")+".":"Доступны основные функции. Полная версия откроется после оплаты.";
+$("fl").className=on?"":"lock";$("out").style.display=on?"inline-block":"none"}
+$("go").onclick=async function(){if(!CFG.pub){$("r").textContent="Ключи ещё не настроены у исполнителя.";return}
+var l=await verify($("k").value);if(l){localStorage.setItem("lic",$("k").value.trim());show(l);$("r").textContent="Готово, полная версия открыта."}else $("r").textContent="Ключ не подошёл."};
+$("out").onclick=function(){localStorage.removeItem("lic");show(null);$("r").textContent="Лицензия сброшена."};
+(async function(){var k=localStorage.getItem("lic");if(k&&CFG.pub)show(await verify(k))})();
+var dp;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("inst").style.display="inline-block"});
+$("inst").onclick=function(){if(dp)dp.prompt()};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>

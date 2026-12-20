@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="PULSEBENBEN — сайты, Python-программы и дизайн. Пробная версия, оплата, полный доступ.">
+<meta name="theme-color" content="#7a3cff"><link rel="icon" href="app/icons/icon-192.png">
+<title>PULSEBENBEN — сайты, Python-программы и дизайн</title>
+<style>
+:root{--bg:#f7f5fb;--s:#fff;--l:#e6e1f0;--t:#16161a;--m:#625f70;--a:#ff7a45;--v:#7a3cff;--grad:linear-gradient(135deg,#ff7a45,#7a3cff);--k:#16161a;--ok:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0c14;--s:#16151f;--l:#2a2838;--t:#f4f2fa;--m:#a8a5b8;--v:#a98aff;--k:#f4f2fa;--ok:#0d0c14}.sb{fill:#a98aff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 "Segoe UI",Inter,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.w{width:min(1100px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--l);z-index:5}.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.lg{height:44px;width:auto;display:block;color:var(--t)}nav{display:flex;gap:22px;font-size:14px;color:var(--m)}nav a:hover{color:var(--t)}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;border:1.5px solid var(--l);font-weight:650;cursor:pointer;background:var(--s);color:var(--t);font:inherit;font-weight:650}
+.p{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 28px #7a3cff44}.d{background:var(--k);border-color:var(--k);color:var(--ok)}
+.hero{padding:84px 0 48px;position:relative}.hero:before{content:"";position:absolute;right:-120px;top:-40px;width:460px;height:460px;border-radius:50%;background:var(--grad);opacity:.18;filter:blur(90px);z-index:-1}
+.tag{font-size:13px;color:var(--m);border:1px solid var(--l);border-radius:99px;padding:5px 13px;background:var(--s)}.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-right:6px}
+h1{font-size:clamp(38px,7vw,74px);line-height:1.04;letter-spacing:-2px;margin:22px 0 14px;max-width:15ch}h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--m);max-width:560px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+section{padding:46px 0}.ey{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--v);font-weight:700}h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px;letter-spacing:-1px}
+.g{display:grid;gap:14px;margin-top:22px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.c{background:var(--s);border:1px solid var(--l);border-radius:18px;padding:22px;transition:.2s}.c:hover{transform:translateY(-4px);border-color:var(--v)}.c h3{margin:6px 0}.c p{margin:0;color:var(--m);font-size:14px}
+.n{font-size:28px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.dark{background:linear-gradient(135deg,#1c1230,#0f0b1f);color:#f4f2fa;border-radius:26px;padding:36px;border:1px solid #7a3cff55}.dark .ey{color:#ff9a6e}.dark p{opacity:.8}
+.dark .c{background:#ffffff0a;border-color:#ffffff22}.dark .c p{color:inherit;opacity:.7}.dark .btn:not(.p){background:none;color:#f4f2fa;border-color:#ffffff55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}label{display:block;font-size:13px;color:var(--m);margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--l);background:var(--bg);color:var(--t);font:inherit}textarea{min-height:110px}
+footer{border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:13px}.f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.f .lg{height:30px}
+@media(max-width:820px){nav{display:none}.g4{grid-template-columns:1fr 1fr}.g3,.two{grid-template-columns:1fr}}@media(max-width:520px){.g4{grid-template-columns:1fr}.dark{padding:22px}.lg{height:36px}}
+</style></head><body>
+<header><div class="w bar"><a href="#top" aria-label="PULSEBENBEN"><svg class="lg" viewBox="0 0 1040 240" role="img" aria-label="PULSEBENBEN — Digital Development &amp; Design"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><g transform="translate(20,20) scale(.39)"><rect width="512" height="512" rx="120" fill="url(#g)"/><path d="M70 280h96l44-120 68 200 48-104h116" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><text x="250" y="132" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="2" fill="currentColor">PULSEBENBEN</text><text x="254" y="180" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="28" letter-spacing="6" fill="#7a3cff" class="sb">DIGITAL DEVELOPMENT &amp; DESIGN</text></svg></a>
+<nav><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#buy">Как купить</a><a href="#app">Приложение</a><a href="#chat">Связь</a></nav><a class="btn d" href="#chat">Написать</a></div></header>
+<main id="top" class="w">
+<div class="hero"><span class="tag"><i></i>Принимаю новые заказы</span><h1>Сайты и программы, которые <em>работают</em></h1>
+<p class="lead">Разрабатываю сайты и Python-программы, рисую интерфейсы и фирменный стиль. Сначала вы пробуете результат, платите, если он подошёл.</p>
+<div class="row"><a class="btn p" href="#buy">Получить пробную версию</a><a class="btn" href="app/index.html">Открыть приложение</a></div></div>
+<section id="services"><span class="ey">Услуги</span><h2>Что я делаю</h2><div class="g g4">
+<div class="c"><div class="n">01</div><h3>Сайты</h3><p>Лендинги, визитки, адаптивные страницы.</p></div>
+<div class="c"><div class="n">02</div><h3>Python</h3><p>Программы, боты, автоматизация.</p></div>
+<div class="c"><div class="n">03</div><h3>Дизайн</h3><p>Логотипы, баннеры, фирменный стиль.</p></div>
+<div class="c"><div class="n">04</div><h3>UI/UX</h3><p>Понятные интерфейсы.</p></div></div></section>
+<section id="work"><span class="ey">Работы</span><h2>Примеры подхода</h2><div class="g g3">
+<div class="c"><h3>Business Landing</h3><p>Посадочная страница для малого бизнеса. Концепт.</p></div>
+<div class="c"><h3>Desktop Utility</h3><p>Настольная программа с простым интерфейсом. Концепт.</p></div>
+<div class="c"><h3>Visual Identity</h3><p>Знак, цвета и элементы бренда. Концепт.</p></div></div></section>
+<section id="buy"><div class="dark"><span class="ey">Как купить</span><h2>Попробуйте, потом платите</h2><p>Вы получаете пробный файл, оцениваете работу, и только после оплаты открывается полная версия.</p>
+<div class="g g4"><div class="c"><div class="n">1</div><h3>Пробный файл</h3><p>Присылаю ограниченную версию.</p></div><div class="c"><div class="n">2</div><h3>Оценка</h3><p>Вы тестируете, я вношу правки.</p></div>
+<div class="c"><div class="n">3</div><h3>Оплата</h3><p>Оплата по ссылке ниже.</p></div><div class="c"><div class="n">4</div><h3>Полный доступ</h3><p>Присылаю ключ или полную версию.</p></div></div>
+<div class="row"><a class="btn p" id="pay" href="#chat">Оплатить и получить доступ</a></div><p id="pn" style="font-size:13px"></p></div></section>
+<section id="app"><span class="ey">Приложение</span><h2>Для Windows и Android</h2><div class="two"><div><p style="color:var(--m)">Клиентское приложение: статус лицензии, чат с исполнителем, оплата и ввод ключа активации.</p>
+<div class="row"><a class="btn p" href="app/index.html">Открыть приложение</a></div></div>
+<div class="c"><p><b>Windows:</b> откройте в Edge или Chrome и нажмите значок установки в адресной строке.</p><p style="margin-top:10px"><b>Android:</b> Chrome, меню, «Установить приложение».</p></div></div></section>
+<section id="chat"><span class="ey">Связь</span><h2>Написать исполнителю</h2><div class="two"><div><p style="color:var(--m)">Опишите задачу или оставьте отзыв о пробной версии.</p>
+<div class="row"><a class="btn d" id="tg" target="_blank" rel="noopener">Telegram</a><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="ml">Почта</a></div></div>
+<div class="c"><label for="nm">Имя</label><input id="nm"><label for="tp">Тема</label><select id="tp"><option>Хочу заказать проект</option><option>Отзыв о пробной версии</option><option>Готов оплатить</option><option>Другой вопрос</option></select><label for="tx">Сообщение</label><textarea id="tx"></textarea></div></div></section>
+</main>
+<footer><div class="w f"><span><svg class="lg" viewBox="0 0 1040 240" role="img" aria-label="PULSEBENBEN — Digital Development &amp; Design"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><g transform="translate(20,20) scale(.39)"><rect width="512" height="512" rx="120" fill="url(#g2)"/><path d="M70 280h96l44-120 68 200 48-104h116" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><text x="250" y="132" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="2" fill="currentColor">PULSEBENBEN</text><text x="254" y="180" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="28" letter-spacing="6" fill="#7a3cff" class="sb">DIGITAL DEVELOPMENT &amp; DESIGN</text></svg></span><span>© 2026 PULSEBENBEN</span><a href="mailto:pulsebenben@gmail.com">pulsebenben@gmail.com</a></div></footer>
+<script>
+// НАСТРОЙКИ: замените на свои значения
+var CFG={tg:"YOUR_TELEGRAM",wa:"79000000000",mail:"pulsebenben@gmail.com",pay:"https://example.com/pay"};
+var $=function(i){return document.getElementById(i)};
+function up(){var m=encodeURIComponent("Тема: "+$("tp").value+($("nm").value?"\nИмя: "+$("nm").value:"")+"\n\n"+$("tx").value);
+$("tg").href="https://t.me/"+CFG.tg+"?text="+m;$("wa").href="https://wa.me/"+CFG.wa+"?text="+m;$("ml").href="mailto:"+CFG.mail+"?subject="+encodeURIComponent($("tp").value)+"&body="+m}
+["nm","tp","tx"].forEach(function(i){$(i).oninput=up});up();
+if(CFG.pay.indexOf("example.com")<0){$("pay").href=CFG.pay;$("pay").target="_blank";$("pay").rel="noopener"}else $("pay").onclick=function(){$("pn").textContent="Ссылка на оплату ещё не подключена."};
+</script></body></html>
