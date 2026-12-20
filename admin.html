@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Админ-панель · PULSEBENBEN</title>
+<script src="config.js"></script><meta name="robots" content="noindex,nofollow"><title>Админ-панель · PULSEBENBEN</title>
 <style>
 :root{--bg:#f7f5fb;--s:#fff;--l:#e6e1f0;--t:#16161a;--m:#625f70;--grad:linear-gradient(135deg,#ff7a45,#7a3cff)}
 @media(prefers-color-scheme:dark){:root{--bg:#0d0c14;--s:#16151f;--l:#2a2838;--t:#f4f2fa;--m:#a8a5b8}}
@@ -19,8 +19,10 @@ label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}input[type=t
 <button class="b p" id="load">Загрузить программы</button><div id="st"></div></div>
 <div id="app" style="display:none"><div id="list"></div>
 <button class="b" id="add">+ Добавить программу</button><button class="b p" id="pub">Опубликовать на сайте</button></div>
-<div id="rapp" style="display:none"><h2 style="margin-top:28px">Отзывы</h2><div class="m">Добавляйте только настоящие отзывы клиентов.</div><div id="rlist"></div>
-<button class="b" id="radd">+ Добавить отзыв</button><button class="b p" id="rpub">Опубликовать отзывы</button></div>
+<div class="c" style="margin-top:28px"><h2>Модерация отзывов</h2><div class="m">Клиенты пишут отзывы на сайте. Здесь вы проверяете их на соответствие правилам и публикуете.</div>
+<div id="lg"><label for="em">Почта администратора</label><input type="text" id="em" autocomplete="username"><label for="pw">Пароль</label><input type="password" id="pw" autocomplete="current-password"><button class="b p" id="in">Войти</button></div>
+<div id="mo" style="display:none"><div class="row"><button class="b" data-f="pending">Новые</button><button class="b" data-f="approved">Опубликованные</button><button class="b" data-f="rejected">Отклонённые</button><button class="b" id="out">Выйти</button></div><div id="rl"></div></div>
+<div id="ms" class="m" style="margin-top:8px"></div></div>
 </main><script>
 var $=function(i){return document.getElementById(i)},S={items:[],sha:null},LS=localStorage;
 $("repo").value=LS.getItem("pbb_repo")||"pulsebenben/pulsebenben";$("tok").value=LS.getItem("pbb_tok")||"";$("rem").checked=!!LS.getItem("pbb_tok");
@@ -61,31 +63,39 @@ say("Загрузка...");try{var r=await api();
 if(r.status==404){S.items=[];S.sha=null}
 else if(r.ok){var j=await r.json();S.sha=j.sha;S.items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
 else{say(r.status==401||r.status==403?"Токен не подошёл или нет доступа к репозиторию.":"Ошибка "+r.status,1);return}
-S.items.forEach(norm);$("app").style.display="block";draw();rload();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
+S.items.forEach(norm);$("app").style.display="block";draw();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
 $("add").onclick=function(){S.items.push({name:"Новая программа",desc:"",price:"",trial:"",pay:"",client:"",visibility:"public"});draw()};
 $("pub").onclick=async function(){say("Публикация...");
 var b={message:"Обновление списка программ",content:btoa(unescape(encodeURIComponent(JSON.stringify(S.items.map(function(p){var q=Object.assign({},p);q.published=q.visibility!=="hidden";return q}),null,2))))};if(S.sha)b.sha=S.sha;
 try{var r=await api({method:"PUT",body:JSON.stringify(b)});var j=await r.json();
 if(r.ok){S.sha=j.content.sha;say("Опубликовано. Сайт обновится через 1-2 минуты.")}
 else say(r.status==409||r.status==422?"Файл изменился. Нажмите «Загрузить программы» и повторите.":"Ошибка "+r.status+(j.message?": "+j.message:""),1)}catch(e){say("Нет связи с GitHub.",1)}};
-var R={items:[],sha:null};
-async function rload(){try{var r=await api({},"reviews.json");
-if(r.status==404){R.items=[];R.sha=null}else if(r.ok){var j=await r.json();R.sha=j.sha;R.items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}else return;
-$("rapp").style.display="block";rdraw()}catch(e){}}
-function rdraw(){var box=$("rlist");box.textContent="";
-R.items.forEach(function(p,i){var c=document.createElement("div");c.className="c";
-[["name","Имя клиента"],["project","О чём отзыв (необязательно)"],["text","Текст отзыва","t"]].forEach(function(f){var l=document.createElement("label");l.textContent=f[1];var e=document.createElement(f[2]?"textarea":"input");if(!f[2])e.type="text";e.value=p[f[0]]||"";e.oninput=function(){p[f[0]]=e.value};c.appendChild(l);c.appendChild(e)});
-var l=document.createElement("label");l.textContent="Оценка";c.appendChild(l);
-var s=document.createElement("select");s.style.cssText="width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--l);background:var(--bg);color:var(--t);font:inherit";
-[5,4,3,2,1].forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent="★".repeat(n);s.appendChild(o)});s.value=p.rating||5;s.onchange=function(){p.rating=+s.value};c.appendChild(s);
-var r=document.createElement("div");r.className="row";var pl=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.checked=p.published!==false;cb.onchange=function(){p.published=cb.checked};
-pl.appendChild(cb);pl.appendChild(document.createTextNode(" показывать на сайте"));r.appendChild(pl);
-var d=document.createElement("button");d.className="b x";d.textContent="Удалить";d.onclick=function(){if(confirm("Удалить отзыв?")){R.items.splice(i,1);rdraw()}};r.appendChild(d);
-c.appendChild(r);box.appendChild(c)})}
-$("radd").onclick=function(){R.items.push({name:"",project:"",text:"",rating:5,published:true});rdraw()};
-$("rpub").onclick=async function(){say("Публикация отзывов...");
-var b={message:"Обновление отзывов",content:btoa(unescape(encodeURIComponent(JSON.stringify(R.items,null,2))))};if(R.sha)b.sha=R.sha;
-try{var r=await api({method:"PUT",body:JSON.stringify(b)},"reviews.json");var j=await r.json();
-if(r.ok){R.sha=j.content.sha;say("Отзывы опубликованы. Сайт обновится через 1-2 минуты.")}
-else say(r.status==409||r.status==422?"Файл изменился. Нажмите «Загрузить программы» и повторите.":"Ошибка "+r.status+(j.message?": "+j.message:""),1)}catch(e){say("Нет связи с GitHub.",1)}};
+var SBC=window.SB||{},TOK=sessionStorage.getItem("sb_tok")||"",FL="pending";
+function ms(t,bad){$("ms").textContent=t;$("ms").className=bad?"er":"m"}
+function sbok(){return !!(SBC.url&&SBC.key&&SBC.url.indexOf("YOUR")<0)}
+function H(){return {apikey:SBC.key,Authorization:"Bearer "+(TOK||SBC.key),"Content-Type":"application/json"}}
+function shell(){$("lg").style.display=TOK?"none":"block";$("mo").style.display=TOK?"block":"none";if(TOK)rl();else if(!sbok())ms("Впишите адрес и ключ Supabase в файл config.js.",1)}
+$("in").onclick=async function(){if(!sbok()){ms("Впишите адрес и ключ Supabase в файл config.js.",1);return}
+try{var r=await fetch(SBC.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SBC.key,"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})});
+var j=await r.json();if(!r.ok){ms("Неверная почта или пароль.",1);return}
+TOK=j.access_token;sessionStorage.setItem("sb_tok",TOK);$("pw").value="";ms("");shell()}catch(e){ms("Нет связи.",1)}};
+$("out").onclick=function(){TOK="";sessionStorage.removeItem("sb_tok");shell()};
+document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){FL=b.dataset.f;rl()}});
+async function act(id,st){var r=await fetch(SBC.url+"/rest/v1/reviews?id=eq."+id,st?{method:"PATCH",headers:H(),body:JSON.stringify({status:st})}:{method:"DELETE",headers:H()});if(r.ok)rl();else ms("Ошибка "+r.status,1)}
+async function rl(){ms("Загрузка...");try{var r=await fetch(SBC.url+"/rest/v1/reviews?select=*&status=eq."+FL+"&order=created_at.desc",{headers:H()});
+if(r.status==401){TOK="";sessionStorage.removeItem("sb_tok");shell();ms("Войдите заново.",1);return}
+var d=await r.json(),box=$("rl");box.textContent="";
+d.forEach(function(p){var c=document.createElement("div");c.className="c";
+var t=document.createElement("div");t.textContent="★".repeat(p.rating)+"☆".repeat(5-p.rating)+"  "+p.name+(p.project?" · "+p.project:"");t.style.fontWeight="700";c.appendChild(t);
+var x=document.createElement("p");x.textContent=p.text;x.style.whiteSpace="pre-wrap";c.appendChild(x);
+var dt=document.createElement("div");dt.className="m";dt.textContent=new Date(p.created_at).toLocaleString("ru-RU");c.appendChild(dt);
+var row=document.createElement("div");row.className="row";
+function b(l,fn,cl){var e=document.createElement("button");e.className="b "+(cl||"");e.textContent=l;e.onclick=fn;row.appendChild(e)}
+if(FL!=="approved")b("Опубликовать",function(){act(p.id,"approved")},"p");
+if(FL==="approved")b("Снять с публикации",function(){act(p.id,"rejected")});
+if(FL==="pending")b("Отклонить",function(){act(p.id,"rejected")});
+b("Удалить",function(){if(confirm("Удалить отзыв навсегда?"))act(p.id,null)},"x");
+c.appendChild(row);box.appendChild(c)});
+ms(d.length?"Отзывов: "+d.length:"Здесь пока пусто.")}catch(e){ms("Нет связи.",1)}}
+shell();
 </script></body></html>
