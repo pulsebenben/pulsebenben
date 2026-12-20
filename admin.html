@@ -26,6 +26,7 @@ function say(t,bad){$("st").textContent=t;$("st").className=bad?"er":"ok"}
 function api(o,path){o=o||{};o.cache="no-store";o.headers={"Authorization":"Bearer "+$("tok").value.trim(),"Accept":"application/vnd.github+json"};
 return fetch("https://api.github.com/repos/"+$("repo").value.trim()+"/contents/"+(path||"products.json"),o)}
 function code(){var a=new Uint8Array(6);crypto.getRandomValues(a);return Array.from(a,function(x){return x.toString(36).padStart(2,"0")}).join("")}
+function norm(p){if(!p.visibility)p.visibility=p.published===false?"hidden":(p.client?"link":"public");if(p.visibility==="link"&&!p.client)p.client=code()}
 function base(){return location.origin+location.pathname.replace(/admin\.html$/,"")}
 function draw(){var box=$("list");box.textContent="";
 S.items.forEach(function(p,i){var c=document.createElement("div");c.className="c";
@@ -41,16 +42,15 @@ var g=await api({},path),b={message:"Загрузка файла "+nm,content:bt
 var r=await api({method:"PUT",body:JSON.stringify(b)},path);
 if(r.ok){p.trial=path;draw();say("Файл загружен, ссылка подставлена. Нажмите «Опубликовать на сайте».")}else say("Ошибка "+r.status,1)}catch(e){say("Не удалось загрузить файл.",1)}};
 c.appendChild(fi);
-var l=document.createElement("label");l.textContent="Только для клиента с кодом (пусто = видно всем)";c.appendChild(l);
-var ce=document.createElement("input");ce.type="text";ce.value=p.client||"";c.appendChild(ce);
-var lk=document.createElement("div");lk.className="m";lk.style.margin="6px 0";
-function upd(){lk.textContent="";if(p.client){lk.appendChild(document.createTextNode("Ссылка для клиента: "));var cd=document.createElement("code");cd.textContent=base()+"?c="+p.client;lk.appendChild(cd)}}
-ce.oninput=function(){p.client=ce.value.trim();upd()};upd();c.appendChild(lk);
+var vl=document.createElement("label");vl.textContent="Где опубликовать";c.appendChild(vl);
+var vs=document.createElement("select");vs.style.cssText="width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--l);background:var(--bg);color:var(--t);font:inherit";
+[["public","Всем на сайте"],["link","Отдельному человеку по ссылке"],["hidden","Не публиковать (скрыто)"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];vs.appendChild(op)});
+vs.value=p.visibility;vs.onchange=function(){p.visibility=vs.value;if(vs.value==="link"&&!p.client)p.client=code();draw()};c.appendChild(vs);
+var lnk=base()+"?c="+p.client;
+if(p.visibility==="link"){var lk=document.createElement("div");lk.className="m";lk.style.margin="8px 0";lk.appendChild(document.createTextNode("Ссылка для клиента: "));var cd=document.createElement("code");cd.textContent=lnk;lk.appendChild(cd);c.appendChild(lk)}
 var r=document.createElement("div");r.className="row";
-var pl=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.checked=p.published!==false;cb.onchange=function(){p.published=cb.checked};
-pl.appendChild(cb);pl.appendChild(document.createTextNode(" опубликовано"));r.appendChild(pl);
 function btn(t,fn,cl){var b=document.createElement("button");b.className="b "+(cl||"");b.textContent=t;b.onclick=fn;r.appendChild(b)}
-btn("Создать код клиента",function(){p.client=code();draw()});
+if(p.visibility==="link"){btn("Скопировать ссылку",function(){navigator.clipboard.writeText(lnk).then(function(){say("Ссылка скопирована.")},function(){say("Скопируйте ссылку вручную.",1)})});btn("Новый код",function(){p.client=code();draw()})}
 btn("Удалить",function(){if(confirm("Удалить «"+(p.name||"без названия")+"»?")){S.items.splice(i,1);draw()}},"x");
 c.appendChild(r);box.appendChild(c)})}
 $("load").onclick=async function(){
@@ -59,10 +59,10 @@ say("Загрузка...");try{var r=await api();
 if(r.status==404){S.items=[];S.sha=null}
 else if(r.ok){var j=await r.json();S.sha=j.sha;S.items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
 else{say(r.status==401||r.status==403?"Токен не подошёл или нет доступа к репозиторию.":"Ошибка "+r.status,1);return}
-$("app").style.display="block";draw();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
-$("add").onclick=function(){S.items.push({name:"Новая программа",desc:"",price:"",trial:"",pay:"",client:"",published:true});draw()};
+S.items.forEach(norm);$("app").style.display="block";draw();say("Загружено программ: "+S.items.length)}catch(e){say("Нет связи с GitHub.",1)}};
+$("add").onclick=function(){S.items.push({name:"Новая программа",desc:"",price:"",trial:"",pay:"",client:"",visibility:"public"});draw()};
 $("pub").onclick=async function(){say("Публикация...");
-var b={message:"Обновление списка программ",content:btoa(unescape(encodeURIComponent(JSON.stringify(S.items,null,2))))};if(S.sha)b.sha=S.sha;
+var b={message:"Обновление списка программ",content:btoa(unescape(encodeURIComponent(JSON.stringify(S.items.map(function(p){var q=Object.assign({},p);q.published=q.visibility!=="hidden";return q}),null,2))))};if(S.sha)b.sha=S.sha;
 try{var r=await api({method:"PUT",body:JSON.stringify(b)});var j=await r.json();
 if(r.ok){S.sha=j.content.sha;say("Опубликовано. Сайт обновится через 1-2 минуты.")}
 else say(r.status==409||r.status==422?"Файл изменился. Нажмите «Загрузить программы» и повторите.":"Ошибка "+r.status+(j.message?": "+j.message:""),1)}catch(e){say("Нет связи с GitHub.",1)}};
